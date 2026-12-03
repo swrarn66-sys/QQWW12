@@ -1,0 +1,22 @@
+name: Build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v6
+      - run: |
+          unzip -q ChannelHider-project.zip
+          cd ChannelHider-project
+          chmod +x gradlew
+          ./gradlew :plugins:ChannelHider:make --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ChannelHider
+          if-no-files-found: error
+          path: ChannelHider-project/plugins/ChannelHider/build/outputs/*.zip
